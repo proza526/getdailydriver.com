@@ -11,7 +11,7 @@
             --bg:            #F3F7F9;
             --bg-elev:       #FFFFFF;
             --surface:       #FFFFFF;
-            --surface-2:     #1E3D4A;
+            --surface-2:     #F7FAFB;
             --border:        #DCE6EA;
             --border-strong: #C5D5DB;
             --accent:        #3A7F92;
@@ -92,7 +92,7 @@
             background: var(--accent);
             display: grid; place-items: center;
             color: #fff; font-weight: 800; font-size: 13px;
-            box-shadow: 0 4px 12px rgba(91, 167, 187, 0.25);
+            box-shadow: 0 4px 12px rgba(58, 127, 146, 0.25);
         }
         .nav-links { display: flex; gap: 24px; align-items: center; }
         .nav-links a {
@@ -225,7 +225,7 @@
             user-select: none;
         }
         details.faq-item summary::-webkit-details-marker { display: none; }
-        details.faq-item summary:hover { color: var(--accent); }
+        @media (hover: hover) { details.faq-item summary:hover { color: var(--accent); } }
         .chev {
             width: 18px; height: 18px;
             flex-shrink: 0;
@@ -245,7 +245,7 @@
         .faq-body a {
             color: var(--accent);
             text-decoration: none;
-            border-bottom: 1px solid rgba(91, 167, 187, 0.3);
+            border-bottom: 1px solid rgba(58, 127, 146, 0.3);
         }
         .faq-body a:hover { border-bottom-color: var(--accent); }
 
@@ -342,7 +342,7 @@
                 What does Daily Driver cost?
                 <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
             </summary>
-            <div class="faq-body">The app is free — tasks, notes, projects, the focus timer, and iCloud sync are all included. Daily Driver AI (AI day &amp; week planning and weekly reflections) is free for your first 14 days. After that it's an optional subscription at US$0.99/month, billed through your Apple Account. Prices vary slightly by region.</div>
+            <div class="faq-body">The app is free — tasks, notes, projects, the focus timer, and iCloud sync are all included. Daily Driver AI (AI day &amp; week planning and weekly reflections) is free for your first 14 days. After that it's an optional subscription at US$3.99 a month or US$29.99 a year, billed through your Apple Account. Prices vary slightly by region.</div>
         </details>
 
         <details class="faq-item">
@@ -350,7 +350,7 @@
                 How do I cancel the Daily Driver AI subscription?
                 <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
             </summary>
-            <div class="faq-body">Subscriptions are managed by Apple. In Daily Driver, go to Settings → Subscription → Manage Subscription, or open your iPhone's Settings → your name → Subscriptions. Cancelling during the free trial means you won't be charged at all. Refunds are handled by Apple at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</div>
+            <div class="faq-body">Subscriptions are managed by Apple. In Daily Driver, go to Settings → Subscription → Manage Subscription, or open your iPhone's Settings → your name → Subscriptions. The first 14 days are free inside the app, with nothing to cancel; a subscription only starts when you choose one. Refunds are handled by Apple at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</div>
         </details>
 
         <details class="faq-item">
