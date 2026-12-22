@@ -211,12 +211,12 @@
 <article class="article">
     <span class="eyebrow">Privacy</span>
     <h1>Your data stays with you.</h1>
-    <div class="updated">Last updated: October 25, 2026</div>
+    <div class="updated">Last updated: December 22, 2026</div>
 
-    <p class="lede">Daily Driver stores your data on your device and in your private iCloud by default. There's no account system and no analytics. The one exception is an optional, off-by-default Cloud AI planning feature, which from version 2.0 includes the voice that reads your day and the Let's chat conversation — and when you turn it on, this page tells you exactly what leaves your phone.</p>
+    <p class="lede">Daily Driver stores your data on your device and in your private iCloud by default. There's no account system and no third-party analytics, only a small anonymous count you can turn off (below). The one exception is an optional, off-by-default Cloud AI planning feature, which from version 2.0 includes the voice that reads your day and the Let's chat conversation — and when you turn it on, this page tells you exactly what leaves your phone.</p>
 
     <h2>What we collect</h2>
-    <p>Nothing, by default. Daily Driver has no account system and no analytics, and your tasks, notes, and journal never reach a server of ours unless you explicitly turn on Cloud AI planning (described below).</p>
+    <p>Nothing about you or what you write, by default. Daily Driver has no account system, and your tasks, notes, and journal never reach a server of ours unless you explicitly turn on Cloud AI planning (described below).</p>
 
     <h2>Where your data lives</h2>
     <ul>
@@ -249,13 +249,13 @@
     <p>Cloud AI planning, Listen and Let's chat are part of the optional <strong>Daily Driver AI</strong> subscription, billed through Apple. All payment processing is handled by the App Store under <a href="https://www.apple.com/legal/privacy/">Apple's Privacy Policy</a> — we never see your payment details, and the app only learns whether the subscription is active. There's still no account: your subscription is tied to your Apple Account, not to anything we hold.</p>
 
     <h2>Calendar access</h2>
-    <p>If you grant calendar permission, Daily Driver reads your events on-device so it can show them alongside today's tasks. Calendar data stays on your phone unless you use Cloud AI planning, in which case event titles are included in the request as described above.</p>
+    <p>If you grant calendar permission, Daily Driver reads your events on-device so it can show them alongside today's tasks. Calendar data stays on your phone unless you use Cloud AI planning, in which case event titles and times are included in the request as described above.</p>
 
     <h2>Microphone &amp; speech recognition</h2>
     <p>The microphone is used only when you choose to speak: a voice note, a brain dump, telling the planner what changed, saying what came out of a meeting, or Let's chat. Voice notes and dictation are transcribed with Apple's Speech framework, on your device where it supports it and otherwise through Apple's speech service under <a href="https://www.apple.com/legal/privacy/">Apple's Privacy Policy</a>. Recordings and transcriptions are stored locally and in your private iCloud container, and are never uploaded to us. Let's chat is the one place your voice leaves the phone, to ElevenLabs, as described above. Siri phrases ("What's next in Daily Driver?", "Add a task") are handled by Siri on Apple's side; the app only receives the request.</p>
 
     <h2>Analytics &amp; tracking</h2>
-    <p>No third-party analytics or tracking: no Firebase, no Google Analytics, no advertising SDKs, no device identifiers. From version 1.11 the app sends our own server one small <strong>anonymous usage ping</strong> a day, so we can tell whether people keep using the app and whether the free trial works. It contains only coarse buckets: roughly how long ago the app was installed (for example "8–30 days"), roughly how many plans it has made, whether the free fortnight is running, ended or you subscribe, whether Cloud AI is switched on, whether Listen or Let's chat was used in the past week, and the app and iOS version. It carries no identifier of any kind, is not linked to you or your device, and never includes tasks, events, notes or anything you typed. You can turn it off in Settings → About → "Share anonymous usage". The pings are kept as server logs for 30 days and summarised into daily counts.</p>
+    <p>No third-party analytics or tracking: no Firebase, no Google Analytics, no advertising SDKs, no device identifiers. From version 1.11 the app sends our own server one small <strong>anonymous usage ping</strong> a day, so we can tell whether people keep using the app and whether the free trial works. It contains only coarse buckets: roughly how long ago the app was installed (for example "8–30 days"), roughly how many plans it has made, whether the free fortnight is running, ended or you subscribe, whether Cloud AI is switched on, whether Listen or Let's chat was used in the past week, and the app and iOS version. It carries no identifier of any kind, is not linked to you or your device, and never includes tasks, events, notes or anything you typed. From version 2.3, a new install also sends one line the first time it gets to each of five points: opening the app, finishing setup, making a first plan, seeing the price, and subscribing. Each line holds the name of that point, the kind of device (iPhone, iPad or Mac) and the app version. The lines are not linked to each other, so they show how many people get that far and nothing about any one person. You can turn all of this off in Settings → About → "Share anonymous usage". The pings are kept as server logs for 30 days and summarised into daily counts.</p>
     <p>Beyond that and CloudKit sync, the only network requests the app makes are the optional Cloud AI planning requests described above, and only when you've turned that feature on.</p>
 
     <h2>Third-party services</h2>

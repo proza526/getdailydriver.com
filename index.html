@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Daily Driver: your day, already planned</title>
-    <meta name="description" content="A calm daily planner for iPhone and iPad. Your calendar and priorities in one timeline, and tomorrow's plan waiting when you wake up.">
+    <meta name="description" content="A calm daily planner for iPhone and iPad. Your calendar and priorities in one timeline, a plan built around your meetings, and a voice you can talk it through with.">
     <meta property="og:title" content="Daily Driver: your day, already planned">
-    <meta property="og:description" content="A calm daily planner for iPhone and iPad. Your calendar and priorities in one timeline, and tomorrow's plan waiting when you wake up.">
+    <meta property="og:description" content="A calm daily planner for iPhone and iPad. Your calendar and priorities in one timeline, a plan built around your meetings, and a voice you can talk it through with.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://getdailydriver.com">
     <meta property="og:image" content="https://getdailydriver.com/today.jpg">
@@ -95,8 +95,16 @@
             background: var(--accent-soft); border: 3px solid var(--accent);
         }
 
+        /* Let's chat */
+        .talk { width: 100%; max-width: 420px; margin: 0 auto; display: grid; gap: 12px; text-align: left; }
+        .talk div { padding: 14px 18px; border-radius: 20px; font-size: 16.5px; line-height: 1.45; max-width: 86%; }
+        .talk .you { justify-self: end; background: var(--accent); color: #fff; border-bottom-right-radius: 6px; }
+        .talk .dd { justify-self: start; background: var(--surface); border: 1px solid var(--line); border-bottom-left-radius: 6px; }
+        .talk .did { justify-self: start; padding: 0 6px; font-size: 14px; color: var(--ink-3); }
+        .talk .did b { color: var(--accent); font-weight: 600; }
+
         /* More grid */
-        .more { padding: 56px 0 72px; }
+        .more { padding-top: 56px; padding-bottom: 72px; }
         .more h2 { text-align: center; margin-bottom: 32px; }
         .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
         .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
@@ -183,6 +191,25 @@
 
     <section class="wrap row">
         <div class="text">
+            <h2>Talk it through.</h2>
+            <p>Hear your day in a few lines, in a natural voice. Then say what's changed. It answers, does it, and every change has Undo.</p>
+            <ul>
+                <li>Listen: your day read aloud while you make coffee</li>
+                <li>Let's chat: move, add and finish things by voice</li>
+                <li>Six voices to choose from</li>
+                <li>Siri works too: "What's next in Daily Driver?"</li>
+            </ul>
+        </div>
+        <div class="talk" role="img" aria-label="Example chat. You: The two o'clock moved, and I need an hour for the board pack. Daily Driver: Two to three is free now. Want the board pack there? You: Yes please. Board pack added at 2 pm, with Undo.">
+            <div class="you" aria-hidden="true">The two o'clock moved, and I need an hour for the board pack.</div>
+            <div class="dd" aria-hidden="true">Two to three is free now. Want the board pack there?</div>
+            <div class="you" aria-hidden="true">Yes please.</div>
+            <div class="did" aria-hidden="true">Board pack, 2 pm · <b>Undo</b></div>
+        </div>
+    </section>
+
+    <section class="wrap row flip">
+        <div class="text">
             <h2>Close the day. Tomorrow is drafted.</h2>
             <p>One short close-out: what rolls on, what waits, what you let go. By morning the next day's plan is ready.</p>
             <ul>
@@ -193,7 +220,7 @@
         <div class="phone"><img src="close.jpg" alt="Close the day: each open task rolls to tomorrow, waits in Someday, or is let go" loading="lazy" width="690" height="1500"></div>
     </section>
 
-    <section class="wrap row flip">
+    <section class="wrap row">
         <div class="text">
             <h2>See how the week really went.</h2>
             <p>What got done, which day was strongest, and what Daily Driver has learned about how you work.</p>
@@ -206,10 +233,10 @@
         <div class="grid">
             <div class="card"><h3>Lock Screen and Dynamic Island</h3><p>Now, next, and what needs prep, without opening the app.</p></div>
             <div class="card"><h3>Widgets you can tick</h3><p>Finish a priority straight from the Home Screen.</p></div>
+            <div class="card"><h3>Remind me</h3><p>Long-press any task and pick a time. It rings even after you've closed the day.</p></div>
             <div class="card"><h3>Brain dump with a mic</h3><p>Say everything on your mind. It sorts tasks, notes and events.</p></div>
             <div class="card"><h3>Meetings you can act on</h3><p>Mark one "needs prep", draft the steps, tick them off.</p></div>
-            <div class="card"><h3>Notes and projects</h3><p>Linked to the tasks and meetings they belong to.</p></div>
-            <div class="card"><h3>iCloud sync</h3><p>iPhone and iPad stay in step. Nothing to set up.</p></div>
+            <div class="card"><h3>Notes, projects and sync</h3><p>Linked to your tasks and meetings, on iPhone and iPad through iCloud.</p></div>
         </div>
     </section>
 
@@ -218,11 +245,11 @@
             <div>
                 <h2>Private by default.</h2>
                 <p>No account, no ads, no trackers. Your tasks and notes live on your device and in your own iCloud.</p>
-                <p>AI planning is optional and off until you turn it on. It sends only what's needed to build the plan. The finished plan is held until your device collects it, then deleted. <a href="/privacy.html">Read the privacy policy</a>.</p>
+                <p>AI planning and voice are optional and off until you turn them on. They send only what's needed to build the plan or hold the conversation. The finished plan is held until your device collects it, then deleted. <a href="/privacy.html">Read the privacy policy</a>.</p>
             </div>
             <div>
                 <h2>Free, with optional AI.</h2>
-                <p>The planner, widgets, sync and on-device AI are free. Daily Driver AI adds cloud planning for your day and week: your first AI plan is free, then US$7.99 a month, or US$49.99 a year with a free first week.</p>
+                <p>The planner, widgets, sync and on-device AI are free. Daily Driver AI adds cloud planning for your day and week, the natural voice and Let's chat. Your first AI plan and your first Listen are free, then US$7.99 a month, or US$49.99 a year with a free first week.</p>
                 <p class="price">Price may vary by region. Cancel anytime in Settings.</p>
             </div>
         </div>
