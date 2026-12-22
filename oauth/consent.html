@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Connect to Daily Driver</title>
+<style>
+  :root {
+    --indigo: #1b1f4b;
+    --indigo-deep: #12153a;
+    --ink: #1a1c2e;
+    --muted: #55586e;
+    --paper: #fbfaf7;
+    --line: #dcdae6;
+    --accent: #2b3a8c;
+    --danger: #a12828;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: linear-gradient(160deg, var(--indigo) 0%, var(--indigo-deep) 100%);
+    color: var(--ink);
+    font: 17px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  main {
+    background: var(--paper);
+    width: 100%;
+    max-width: 440px;
+    border-radius: 18px;
+    padding: 32px 28px 24px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  }
+  .brand {
+    font: 600 13px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 14px;
+  }
+  h1 {
+    font: 600 28px/1.2 "New York", "Iowan Old Style", Georgia, "Times New Roman", serif;
+    margin: 0 0 10px;
+    color: var(--indigo-deep);
+  }
+  p { margin: 0 0 14px; }
+  .muted { color: var(--muted); font-size: 15px; }
+  .panel {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin: 18px 0;
+    background: #fff;
+  }
+  .label {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0 0 2px;
+  }
+  .host {
+    font: 600 20px/1.3 ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: var(--indigo-deep);
+    overflow-wrap: anywhere;
+    margin: 0;
+  }
+  .panel + .panel { margin-top: -6px; }
+  ul { margin: 4px 0 0; padding-left: 20px; }
+  li { margin: 2px 0; }
+  .actions { display: flex; gap: 12px; margin-top: 22px; }
+  button {
+    flex: 1;
+    min-height: 48px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font: 600 17px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    cursor: pointer;
+  }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button.apple { background: #000; border-color: #000; color: #fff; width: 100%; }
+  button:disabled { opacity: 0.55; cursor: default; }
+  button:focus-visible, input:focus-visible { outline: 3px solid #8e9be0; outline-offset: 2px; }
+  input {
+    width: 100%;
+    min-height: 44px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font: inherit;
+    margin-bottom: 10px;
+  }
+  .error { color: var(--danger); }
+  .foot { margin: 20px 0 0; font-size: 13px; color: var(--muted); text-align: center; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <p class="brand">Daily Driver</p>
+
+  <section id="view-loading" aria-live="polite">
+    <h1>One moment</h1>
+    <p class="muted">Checking the request.</p>
+  </section>
+
+  <section id="view-signin" hidden>
+    <h1>Sign in to continue</h1>
+    <p>An app is asking to read your Daily Driver plan. Sign in with the Apple account you use in Daily Driver, and you can decide on the next screen.</p>
+    <button class="apple" id="apple-button" type="button">Sign in with Apple</button>
+    <form id="local-form" hidden>
+      <p class="muted" style="margin-top:18px">Local testing only: sign in as a test user.</p>
+      <label class="label" for="local-email">Email</label>
+      <input id="local-email" type="email" autocomplete="username" required>
+      <label class="label" for="local-password">Password</label>
+      <input id="local-password" type="password" autocomplete="current-password" required>
+      <button type="submit">Sign in (local)</button>
+    </form>
+  </section>
+
+  <section id="view-consent" hidden>
+    <h1>Let <span id="client-name"></span> read your plan?</h1>
+    <p>It will be able to read what Daily Driver has synced: your plan blocks, tasks, and meeting titles and times. It can't change anything.</p>
+    <div class="panel">
+      <p class="label">After you choose, you'll be sent to</p>
+      <p class="host" id="redirect-host"></p>
+      <p class="muted" id="redirect-note" style="margin:6px 0 0"></p>
+    </div>
+    <div class="panel" id="scope-panel" hidden>
+      <p class="label">It asked for</p>
+      <ul id="scope-list"></ul>
+    </div>
+    <p class="muted">Only approve if you started this yourself and recognise the address above.</p>
+    <div class="actions">
+      <button id="deny-button" type="button">Deny</button>
+      <button id="approve-button" type="button" class="primary">Approve</button>
+    </div>
+    <p class="foot">Signed in as <span id="user-label"></span>. <a href="#" id="signout-link">Use another account</a></p>
+  </section>
+
+  <section id="view-error" hidden>
+    <h1>This didn't work</h1>
+    <p class="error" id="error-text" role="alert"></p>
+    <p class="muted">Go back to the app you were connecting and start again. Nothing was shared.</p>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function () {
+  'use strict';
+
+  // The project URL and publishable key are public values. Fill in the two
+  // production ones before uploading; the local pair is the CLI's default.
+  var PRODUCTION = {
+    url: 'https://jwkxqiqlkilnkeyfqiel.supabase.co',
+    publishableKey: 'sb_publishable_JOwsS5vcq-cCOWD2VNWkNw_85ho90uq'
+  };
+  var LOCAL = {
+    url: 'http://127.0.0.1:54321',
+    publishableKey: 'sb_publishable_ACJWlzQHlZjBrEguHvfOxg_3BJgxAaH'
+  };
+
+  var isLocal = ['127.0.0.1', 'localhost'].indexOf(location.hostname) !== -1;
+  var config = isLocal ? LOCAL : PRODUCTION;
+  var STORAGE_KEY = 'dd.oauth.authorization_id';
+
+  var views = ['loading', 'signin', 'consent', 'error'];
+  function show(name) {
+    views.forEach(function (v) {
+      document.getElementById('view-' + v).hidden = v !== name;
+    });
+  }
+  function fail(message) {
+    document.getElementById('error-text').textContent = message;
+    show('error');
+  }
+  function byId(id) { return document.getElementById(id); }
+
+  // Only ever leave this page for an http(s) address or an app's own
+  // scheme, never for script.
+  function leaveTo(url) {
+    var scheme = String(url || '').split(':')[0].toLowerCase();
+    if (!url || ['javascript', 'data', 'vbscript', 'blob', 'file'].indexOf(scheme) !== -1) {
+      fail('The request came back with an address this page will not open.');
+      return;
+    }
+    sessionStorage.removeItem(STORAGE_KEY);
+    window.location.assign(url);
+  }
+
+  // The authorization_id comes on the URL. Sign in with Apple leaves the
+  // page and comes back, so it is kept for the tab in the meantime.
+  var params = new URLSearchParams(location.search);
+  var authorizationId = params.get('authorization_id') || sessionStorage.getItem(STORAGE_KEY);
+  if (!authorizationId) {
+    fail('This page is opened by an app that wants to connect to Daily Driver. There is no request to show.');
+    return;
+  }
+  sessionStorage.setItem(STORAGE_KEY, authorizationId);
+
+  if (config.url.indexOf('YOUR-PROJECT-REF') !== -1) {
+    fail('This page has not been set up yet (the project URL and key are missing).');
+    return;
+  }
+
+  var client = supabase.createClient(config.url, config.publishableKey);
+
+  function describeRedirect(redirectUri) {
+    var host = redirectUri;
+    var note = '';
+    try {
+      var u = new URL(redirectUri);
+      if (u.protocol === 'http:' || u.protocol === 'https:') {
+        host = u.hostname;
+        if (['localhost', '127.0.0.1', '[::1]'].indexOf(u.hostname) !== -1) {
+          note = 'That is an app running on this computer.';
+        } else if (u.protocol !== 'https:') {
+          note = 'This address is not encrypted. Deny unless you are sure.';
+        }
+      } else {
+        host = u.protocol + '//' + (u.host || '');
+        note = 'That opens an app on this device.';
+      }
+    } catch (e) { /* show it as given */ }
+    byId('redirect-host').textContent = host;
+    byId('redirect-note').textContent = note;
+    byId('redirect-note').hidden = !note;
+  }
+
+  async function loadRequest() {
+    show('loading');
+    var session = (await client.auth.getSession()).data.session;
+    if (!session) {
+      byId('local-form').hidden = !isLocal;
+      show('signin');
+      return;
+    }
+
+    var result = await client.auth.oauth.getAuthorizationDetails(authorizationId);
+    if (result.error) {
+      fail(result.error.message || 'The request could not be read. It may have expired.');
+      return;
+    }
+    var details = result.data;
+
+    // Already approved for this app: there is nothing to ask.
+    if (!details || !('authorization_id' in details)) {
+      leaveTo(details && details.redirect_url);
+      return;
+    }
+
+    byId('client-name').textContent = (details.client && details.client.name) || 'this app';
+    describeRedirect(details.redirect_uri || '');
+
+    var scopes = (details.scope || '').trim().split(/\s+/).filter(Boolean);
+    var list = byId('scope-list');
+    list.textContent = '';
+    scopes.forEach(function (scope) {
+      var li = document.createElement('li');
+      li.textContent = scope;
+      list.appendChild(li);
+    });
+    byId('scope-panel').hidden = scopes.length === 0;
+
+    byId('user-label').textContent = session.user.email || 'your Apple account';
+    show('consent');
+  }
+
+  async function decide(approve) {
+    byId('approve-button').disabled = true;
+    byId('deny-button').disabled = true;
+    var result = approve
+      ? await client.auth.oauth.approveAuthorization(authorizationId)
+      : await client.auth.oauth.denyAuthorization(authorizationId);
+    if (result.error) {
+      fail(result.error.message || 'The answer could not be sent.');
+      return;
+    }
+    leaveTo(result.data && result.data.redirect_url);
+  }
+
+  byId('approve-button').addEventListener('click', function () { decide(true); });
+  byId('deny-button').addEventListener('click', function () { decide(false); });
+
+  byId('apple-button').addEventListener('click', async function () {
+    byId('apple-button').disabled = true;
+    var result = await client.auth.signInWithOAuth({
+      provider: 'apple',
+      options: { redirectTo: location.origin + location.pathname }
+    });
+    if (result.error) fail(result.error.message);
+  });
+
+  byId('local-form').addEventListener('submit', async function (event) {
+    event.preventDefault();
+    var result = await client.auth.signInWithPassword({
+      email: byId('local-email').value,
+      password: byId('local-password').value
+    });
+    if (result.error) { fail(result.error.message); return; }
+    loadRequest();
+  });
+
+  byId('signout-link').addEventListener('click', async function (event) {
+    event.preventDefault();
+    await client.auth.signOut({ scope: 'local' });
+    loadRequest();
+  });
+
+  loadRequest().catch(function (error) {
+    fail((error && error.message) || 'Something went wrong.');
+  });
+})();
+</script>
+</body>
+</html>
